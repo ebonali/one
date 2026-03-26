@@ -1,16 +1,23 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Fredoka, Nunito } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
-import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const fredoka = Fredoka({ 
+  subsets: ["latin"],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-fredoka'
+});
+
+const nunito = Nunito({ 
+  subsets: ["latin"],
+  weight: ['300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-nunito'
+});
 
 export const metadata: Metadata = {
-  title: 'Move Smart - Professional Residential Moving Services',
-  description: 'Fast, safe, and reliable residential moving services. From studios to full houses with 10+ years of experience and 10,000+ successful moves.',
-  generator: 'v0.app',
+  title: 'Movers Escargot - Professional Moving Services You Can Trust',
+  description: 'Fast, safe, and reliable residential and commercial moving services. Local & long-distance movers with over 10 years of experience.',
 }
 
 export default function RootLayout({
@@ -19,12 +26,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="font-sans antialiased">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <html lang="en" className={`light ${fredoka.variable} ${nunito.variable}`} style={{ colorScheme: 'light' }}>
+      <body className="font-nunito antialiased bg-white text-gray-950">
+        <div className="min-h-screen flex flex-col">
           {children}
-          <Analytics />
-        </ThemeProvider>
+        </div>
+        <Analytics />
       </body>
     </html>
   )

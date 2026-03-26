@@ -24,7 +24,9 @@ export default function WhatsAppWidget() {
         
         {/* Main button */}
         <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-green-500 text-white shadow-lg transition-transform hover:scale-110 active:scale-95 group-hover:bg-green-600">
-          <MessageCircle className="h-8 w-8" />
+          <svg viewBox="0 0 24 24" className="w-8 h-8 fill-white stroke-none">
+            <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path>
+          </svg>
         </div>
         
         {/* Tooltip */}

@@ -1,62 +1,62 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Boxes, Sofa, Truck, Lock, Zap, Lightbulb } from 'lucide-react'
 
 export default function AdditionalServices() {
   const services = [
     {
-      icon: '📦',
-      title: 'Packing & Repacking Assistance',
-      description: 'We securely pack or repack items, ensuring fragile belongings and valuables remain safe during the move.',
+      icon: <Boxes className="w-8 h-8" />,
+      title: 'Repacking Assistance',
+      description: 'We securely pack or repack items, ensuring fragile belongings and valuables remain safe.',
     },
     {
-      icon: '🛋️',
-      title: 'Furniture Disassembly & Assembly',
-      description: 'Large furniture is disassembled, transported safely, and reassembled at your new home without damage.',
+      icon: <Sofa className="w-8 h-8" />,
+      title: 'Furniture Assembly',
+      description: 'Large furniture is disassembled, transported safely, and reassembled at your new home.',
     },
     {
-      icon: '🚛',
+      icon: <Truck className="w-8 h-8" />,
       title: 'Specialty Transport',
       description: 'We handle oversized or delicate items like pianos, artwork, or gym equipment with extra care.',
     },
     {
-      icon: '🔒',
-      title: 'Secure Storage Solutions',
-      description: 'Short-term or long-term storage options with full security for your belongings during the moving process.',
+      icon: <Lock className="w-8 h-8" />,
+      title: 'Secure Storage',
+      description: 'Short-term or long-term storage options with full security for your belongings.',
     },
     {
-      icon: '⏱️',
-      title: 'Express & Last-Minute Moves',
+      icon: <Zap className="w-8 h-8" />,
+      title: 'Express Moves',
       description: 'Urgent relocations handled efficiently without compromising safety or quality.',
     },
     {
-      icon: '💡',
-      title: 'Move Planning & Consultation',
-      description: 'We provide expert guidance and planning for complex moves to ensure a smooth process from start to finish.',
+      icon: <Lightbulb className="w-8 h-8" />,
+      title: 'Move Planning',
+      description: 'We provide expert guidance and planning for complex moves to ensure a smooth process.',
     },
   ]
 
   return (
-    <section className="py-20">
+    <section className="py-20 bg-background transition-colors duration-500">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-4xl font-bold text-center mb-4 text-foreground">
-          Additional Services We Offer
-        </h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          We provide a full range of professional moving services to make your relocation smooth and stress-free. Our team handles specialized tasks to meet every need.
-        </p>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-extrabold mb-4 text-gray-900 tracking-tight">
+            Additional Services
+          </h2>
+          <p className="text-base text-gray-500 max-w-2xl mx-auto font-medium">
+            We provide a full range of professional moving services to make your relocation smooth and stress-free.
+          </p>
+        </div>
         
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
-            <Card key={service.title} className="bg-card border-border hover:border-primary transition">
-              <CardHeader>
-                <div className="text-3xl mb-3">{service.icon}</div>
-                <CardTitle className="text-lg text-foreground">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-muted-foreground">
-                  {service.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <div key={service.title} className="p-8 rounded-2xl bg-white/50 backdrop-blur-sm border border-primary/20 shadow-sm hover:shadow-md transition-all group">
+              <div className="mb-6 p-4 rounded-xl bg-primary/20 text-gray-900 w-fit group-hover:bg-primary group-hover:text-gray-950 transition-all duration-300">
+                {service.icon}
+              </div>
+              <h3 className="text-xl font-extrabold mb-4 text-gray-900 tracking-tight">{service.title}</h3>
+              <p className="text-sm text-gray-500 font-medium leading-relaxed">
+                {service.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>

@@ -1,68 +1,75 @@
+import { Facebook, Twitter, Instagram, Mail, Phone, MapPin } from 'lucide-react'
 import Image from 'next/image'
 
 export default function Footer() {
   return (
-    <footer className="bg-card border-t border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
-          <div>
+    <footer className="bg-white border-t border-gray-100 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center text-center">
+          
+          {/* Logo/Branding */}
+          <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <div className="mb-4">
-              <Image src="/logo.webp" alt="Logo" width={140} height={40} className="h-10 w-auto" />
+              <Image 
+                src="/logo.webp" 
+                alt="Movers Escargot Logo" 
+                width={300} 
+                height={100}
+                className="h-16 md:h-20 w-auto"
+              />
             </div>
-            <p className="text-muted-foreground text-sm">
-              Professional residential moving services with over 10 years of experience.
+            <p className="text-sm text-gray-500 font-medium max-w-xs transition-colors duration-500">
+              Florida-based movers serving the entire Southeast and Beyond. Licensed, bonded, and surprisingly fast for a snail.
             </p>
           </div>
-          
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">Services</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#services" className="hover:text-primary transition">Residential Moves</a></li>
-              <li><a href="#services" className="hover:text-primary transition">Packing & Unpacking</a></li>
-              <li><a href="#services" className="hover:text-primary transition">Local Moving</a></li>
-              <li><a href="#services" className="hover:text-primary transition">Storage Solutions</a></li>
-            </ul>
+
+          {/* Social Links */}
+          <div className="flex justify-center gap-5">
+            <a
+              href="#"
+              className="w-12 h-12 rounded-full bg-blue-800 flex items-center justify-center text-white hover:bg-blue-900 transition-all shadow-lg active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-facebook w-5 h-5" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a
+              href="#"
+              className="w-12 h-12 rounded-full bg-black flex items-center justify-center text-white hover:bg-gray-900 transition-all shadow-lg active:scale-95"
+            >
+              <svg viewBox="0 0 24 24" className="w-5 h-5">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="white"></path>
+              </svg>
+            </a>
+            <a
+              href="#"
+              className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 flex items-center justify-center text-white hover:opacity-90 transition-all shadow-lg active:scale-95"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-instagram w-5 h-5" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+            </a>
           </div>
-          
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">Company</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#why-us" className="hover:text-primary transition">About Us</a></li>
-              <li><a href="#" className="hover:text-primary transition">Contact</a></li>
-              <li><a href="#faq" className="hover:text-primary transition">FAQ</a></li>
-              <li><a href="#" className="hover:text-primary transition">Blog</a></li>
-            </ul>
+
+          {/* Contact Info */}
+          <div className="flex flex-col items-center md:items-end text-center md:text-right space-y-3">
+            <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
+              <Phone className="w-4 h-4 text-primary" />
+              <span>(561) 951-0128</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
+              <Mail className="w-4 h-4 text-primary" />
+              <span>rybchinskiy@yahoo.com</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm font-bold text-gray-700">
+              <MapPin className="w-4 h-4 text-primary" />
+              <span>Lake Worth Beach, FL</span>
+            </div>
           </div>
-          
-          <div>
-            <h4 className="font-semibold text-foreground mb-4">Get in Touch</h4>
-            <p className="text-sm text-muted-foreground mb-2">
-              <a href="tel:+15619510128" className="hover:text-primary transition">
-                (561) 951-0128
-              </a>
-            </p>
-            <p className="text-sm text-muted-foreground">
-              <a href="mailto:rybchinskiy@yahoo.com" className="hover:text-primary transition">
-                rybchinskiy@yahoo.com
-              </a>
-            </p>
-            <p className="text-sm text-muted-foreground mt-4">
-              Lake Worth Beach, FL
-            </p>
-          </div>
+
         </div>
-        
-        <div className="border-t border-border pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 Move Smart. All rights reserved.
-            </p>
-            <div className="flex gap-6 text-sm text-muted-foreground">
-              <a href="#" className="hover:text-primary transition">Privacy Policy</a>
-              <a href="#" className="hover:text-primary transition">Terms of Service</a>
-              <a href="#" className="hover:text-primary transition">Sitemap</a>
-            </div>
-          </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-gray-100 mt-12 pt-8 text-center">
+          <p className="text-xs font-bold text-gray-400">
+            © 2026 Movers Escargot. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
